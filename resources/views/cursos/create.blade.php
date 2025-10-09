@@ -1,4 +1,4 @@
-@extends('layouts.plantilla')
+@extends('layouts.app')
 
 @section('title', 'Cursos create')
 
@@ -38,7 +38,14 @@
         <label>
             Categoria:
             <br>
-            <input type="text" name="categoria" value="{{old('categoria')}}">
+            <select name="categoria" required>
+                <option value="">Selecciona una categoría</option>
+                @foreach($categorias as $categoria)
+                    <option value="{{ $categoria->name }}" {{ old('categoria') == $categoria->name ? 'selected' : '' }}>
+                        {{ $categoria->name }}
+                    </option>
+                @endforeach
+            </select>
         </label>
         
         @error('categoria')

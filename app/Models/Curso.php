@@ -16,8 +16,6 @@ class Curso extends Model
 
     public function getRouteKeyName()
     {
-        
-    return 'name';
-        
+        return 'id'; // Usar ID en lugar de name para evitar problemas con caracteres especiales
     }
 }

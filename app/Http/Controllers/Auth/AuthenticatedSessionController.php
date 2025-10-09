@@ -24,7 +24,7 @@ class AuthenticatedSessionController extends Controller
 
         if (Auth::attempt($credentials, $remember)) {
             $request->session()->regenerate();
-            return redirect()->intended(url('/asignaturas'));
+            return redirect()->intended(route('cursos.welcome'));
         }
 
         return back()->withErrors([
@@ -34,10 +34,15 @@ class AuthenticatedSessionController extends Controller
 
     public function destroy(Request $request)
     {
-        Auth::logout();
-        $request->session()->invalidate();
-        $request->session()->regenerateToken();
-        return redirect('/');
+        try {
+            Auth::logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+            return redirect()->route('login')->with('success', 'Sesión cerrada correctamente');
+        } catch (\Exception $e) {
+            Auth::logout();
+            return redirect()->route('login');
+        }
     }
 }
 

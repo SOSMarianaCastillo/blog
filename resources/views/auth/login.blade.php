@@ -1,11 +1,17 @@
-@extends('layouts.plantilla')
+@extends('layouts.app')
 
 @section('title', 'Login')
 
 @section('content')
+    @if (session('success'))
+        <div class="alert alert-success">
+            {{ session('success') }}
+        </div>
+    @endif
+    
     <h1>Iniciar sesión</h1>
 
-    <form method="POST" action="{{ route('login') }}">
+    <form method="POST" action="{{ route('login.store') }}">
         @csrf
 
         <label>
@@ -35,6 +41,9 @@
         <br><br>
         <button type="submit">Ingresar</button>
     </form>
+
+    <br>
+    <p>¿No tienes una cuenta? <a href="{{ route('register') }}">Regístrate aquí</a></p>
 @endsection
 
 

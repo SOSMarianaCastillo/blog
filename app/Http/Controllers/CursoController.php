@@ -5,10 +5,15 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreCurso;
 use Illuminate\Http\Request;
 use App\Models\Curso;
+use App\Models\Categoria;
 
 class CursoController extends Controller
 {
 
+   public function welcome()
+   {
+      return view('cursos.welcome');
+   }
 
    public function index()
    {
@@ -20,7 +25,8 @@ class CursoController extends Controller
 
    public function create()
    {
-      return view('cursos.create');
+      $categorias = Categoria::all();
+      return view('cursos.create', compact('categorias'));
    }
 
    public function store(StoreCurso $request)
@@ -39,7 +45,8 @@ class CursoController extends Controller
 
    public function edit(Curso $curso)
    {
-      return view('cursos.edit', compact('curso'));
+      $categorias = Categoria::all();
+      return view('cursos.edit', compact('curso', 'categorias'));
    }
    public function update(Request $request, Curso $curso)
    {
